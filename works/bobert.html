@@ -37,6 +37,97 @@
       <p class="desc">使った人が自分の API キーで払う、Discord の AI Bot</p>
       <a class="repo" href="https://github.com/4rtofl/Bobert" aria-label="Bobert の GitHub" title="GitHub"><span class="gh"><img class="icon" src="../assets/icons/github.svg" width="29" height="32" alt=""></span></a>
     </div>
+    <div class="details">
+      <h2>概要</h2>
+      <p>Discord 上で AI と会話できる Bot。メンションや返信で話しかけると、AI が答える。</p>
+      <p>AI の呼び出しはすべて自作の中継 sigw を通り、費用は返答を頼んだ人が払う。Cloudflare Workers の上で動く。</p>
+      <h2>主な機能</h2>
+      <ul class="features">
+        <li>メンションや返信に、返信でつながった会話全体をもとに答える</li>
+        <li>音声メッセージを文字に起こして答える</li>
+        <li>/knowledge で指定したチャンネルに送られたファイル(PowerPoint など)を文字にして保存し、必要なときに読んで答えに使う</li>
+        <li>チャンネルの過去の発言を取り込み、検索して答えに使う</li>
+        <li>/agent で自分専用のチャンネルを作り、そこから Claude Managed Agents のエージェントに作業を頼める</li>
+        <li>会話を要約した縦型の動画を、Dopagakix で作る</li>
+      </ul>
+      <h2>アーキテクチャ</h2>
+      <svg class="arch" viewBox="-2 -2 484 676" role="img" aria-labelledby="arrow-bobert-title">
+        <title id="arrow-bobert-title">Bobert のアーキテクチャ図</title>
+        <defs><marker id="arrow-bobert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+        <rect class="ext" x="140" y="6" width="200" height="52" rx="12"/>
+        <text class="n ext" x="240.0" y="38.0" text-anchor="middle">Discord</text>
+        <rect class="own" x="0" y="112" width="220" height="64" rx="12"/>
+        <text class="n own" x="110.0" y="141.0" text-anchor="middle">Gateway の常時接続</text>
+        <text class="s own" x="110.0" y="161.0" text-anchor="middle">Durable Object</text>
+        <rect class="own" x="240" y="112" width="200" height="64" rx="12"/>
+        <text class="n own" x="340.0" y="141.0" text-anchor="middle">コマンド・メニュー</text>
+        <text class="s own" x="340.0" y="161.0" text-anchor="middle">Interactions(HTTP)</text>
+        <rect class="own" x="0" y="236" width="440" height="64" rx="12"/>
+        <text class="n own" x="220.0" y="265.0" text-anchor="middle">Queues と Worker</text>
+        <text class="s own" x="220.0" y="285.0" text-anchor="middle">応答用(返答を作って投稿)と保存用(発言の取り込み)</text>
+        <rect class="ext" x="0" y="360" width="170" height="64" rx="12"/>
+        <text class="n ext" x="85.0" y="389.0" text-anchor="middle">D1・Vectorize・R2</text>
+        <text class="s ext" x="85.0" y="409.0" text-anchor="middle">設定・発言・ファイル</text>
+        <rect class="ext" x="185" y="360" width="140" height="64" rx="12"/>
+        <text class="n ext" x="255.0" y="389.0" text-anchor="middle">Workers AI</text>
+        <text class="s ext" x="255.0" y="409.0" text-anchor="middle">埋め込み・文字起こし</text>
+        <rect class="ext" x="340" y="360" width="140" height="64" rx="12"/>
+        <text class="n ext" x="410.0" y="389.0" text-anchor="middle">Containers</text>
+        <text class="s ext" x="410.0" y="409.0" text-anchor="middle">PowerPoint を PDF に</text>
+        <rect class="own" x="0" y="484" width="230" height="64" rx="12"/>
+        <text class="n own" x="115.0" y="513.0" text-anchor="middle">sigw</text>
+        <text class="s own" x="115.0" y="533.0" text-anchor="middle">AI の呼び出しの中継と精算</text>
+        <rect class="own" x="250" y="484" width="230" height="64" rx="12"/>
+        <text class="n own" x="365.0" y="513.0" text-anchor="middle">エージェント・動画の作成</text>
+        <text class="s own" x="365.0" y="533.0" text-anchor="middle">Durable Object</text>
+        <rect class="ext" x="0" y="608" width="230" height="64" rx="12"/>
+        <text class="n ext" x="115.0" y="637.0" text-anchor="middle">AI のプロバイダ</text>
+        <text class="s ext" x="115.0" y="657.0" text-anchor="middle">Anthropic・OpenRouter・TypeSafe</text>
+        <rect class="ext" x="250" y="608" width="230" height="64" rx="12"/>
+        <text class="n ext" x="365.0" y="637.0" text-anchor="middle">Claude Managed Agents</text>
+        <text class="s ext" x="365.0" y="657.0" text-anchor="middle">サンドボックスで Dopagakix</text>
+        <polyline class="wire" points="180,58 180,112" marker-end="url(#arrow-bobert)" marker-start="url(#arrow-bobert)"/>
+        <text class="s" x="172" y="90" text-anchor="end">WebSocket</text>
+        <polyline class="wire" points="300,58 300,112" marker-end="url(#arrow-bobert)"/>
+        <text class="s" x="308" y="90" text-anchor="start">HTTP</text>
+        <polyline class="wire" points="110,176 110,236" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="340,176 340,236" marker-end="url(#arrow-bobert)"/>
+        <text class="s" x="118" y="211" text-anchor="start">仕事を入れる</text>
+        <polyline class="wire" points="440,268 466,268 466,32 340,32" marker-end="url(#arrow-bobert)"/>
+        <text class="s" x="352" y="24" text-anchor="start">返答の投稿</text>
+        <polyline class="wire" points="85,300 85,360" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="255,300 255,360" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="410,300 410,360" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="177.5,300 177.5,484" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="332.5,300 332.5,484" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="250,516 230,516" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="115,548 115,608" marker-end="url(#arrow-bobert)"/>
+        <polyline class="wire" points="200,548 200,580 300,580 300,608" marker-end="url(#arrow-bobert)"/>
+      </svg>
+      <h2>sigw(AI の呼び出しの中継)</h2>
+      <p>sigw は Org の 3 人で LLM のクレジットを分け合うために作ったゲートウェイで、Bobert と同じく Cloudflare Workers の上で動く。</p>
+      <ul class="features">
+        <li>メンバーの誰かが OpenAI・Anthropic・xAI・OpenRouter・TypeSafe の API キーを登録すると、ほかのメンバーも sigw を通してそのキーを使える</li>
+        <li>各プロバイダの API をそのまま中継するので、SDK もプロバイダ固有の機能も使える</li>
+        <li>呼び出しごとに、誰が、何の目的で、誰のキーを使ったかを記録する。Managed Agents のセッションの料金も記録する</li>
+        <li>毎月 1 日に、前の月に使った額を、使った人とキーの持ち主の組ごとに合計して円に直し、自作の台帳(Daichoo)に書き込む</li>
+      </ul>
+      <p>Bobert は Service Binding で sigw を呼び、返答を頼んだ人の Discord の ID を一緒に渡す。そのため、Bobert で使った分の費用は頼んだ人が払う。</p>
+      <h2>使った技術</h2>
+      <ul class="tech">
+        <li>TypeScript</li>
+        <li>Cloudflare Workers</li>
+        <li>Durable Objects</li>
+        <li>D1</li>
+        <li>Queues</li>
+        <li>Vectorize</li>
+        <li>Workers AI</li>
+        <li>R2</li>
+        <li>Containers</li>
+        <li>Claude Managed Agents</li>
+        <li>OpenRouter</li>
+      </ul>
+    </div>
   </article>
 </main>
 <script src="../site.js"></script>

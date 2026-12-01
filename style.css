@@ -227,6 +227,39 @@ h2 { font-size: calc(32 * var(--u)); }
   word-break: auto-phrase; text-wrap: pretty;
 }
 .info .repo { display: inline-block; margin-top: calc(24 * var(--u)); }
+/* 詳しい説明: 動画と名前の段の下に、2 列ぶんの幅で置く */
+.details {
+  grid-column: 1 / -1;
+  margin-top: calc(30 * var(--u));
+  font-size: calc(24 * var(--u)); line-height: 1.6; color: var(--sub);
+  word-break: auto-phrase; text-wrap: pretty;
+}
+.details h2 { margin-top: calc(45 * var(--u)); margin-bottom: calc(12 * var(--u)); font-size: calc(28 * var(--u)); color: var(--fg); }
+.details p + p, .details p + .features, .details .features + p { margin-top: calc(12 * var(--u)); }
+.features li { position: relative; padding-left: calc(24 * var(--u)); }
+.features li + li { margin-top: calc(6 * var(--u)); }
+.features li::before {
+  content: ""; position: absolute; left: calc(4 * var(--u)); top: calc(0.8em - 4 * var(--u));
+  width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--tint);
+}
+/* アーキテクチャ図。座標は幅 480 で、文字の大きさもその座標で決めている。
+   自作の部品は制作物の色で塗り、ダークでも色を変えない(サムネイルと同じ)ので、中の文字は黒のままにする */
+.arch { display: block; width: 100%; height: auto; overflow: visible; }
+.arch text { font-size: 16px; fill: var(--fg); }
+.arch text.s { font-size: 12.5px; fill: var(--sub); }
+.arch text.own { fill: #000000; }
+.arch text.s.own { fill: #404040; }
+.arch rect.own { fill: var(--tint); }
+.arch rect.ext { fill: var(--bg); stroke: var(--card-line); stroke-width: 1.5; }
+.arch rect.group { fill: none; stroke: var(--card-line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.arch .wire { fill: none; stroke: var(--sub); stroke-width: 1.5; }
+.arch .head { fill: var(--sub); }
+.tech { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); }
+.tech li {
+  padding: calc(4 * var(--u)) calc(16 * var(--u));
+  border: 1px solid var(--card-line); border-radius: 999px;
+  font-size: calc(20 * var(--u)); color: var(--fg); white-space: nowrap;
+}
 
 @media (hover: hover) {
   .card, .theme { transition: border-color 0.15s, background-color 0.15s; }
@@ -266,6 +299,11 @@ h2 { font-size: calc(32 * var(--u)); }
   .info { order: -1; padding-top: 0; }
   .info h1 { font-size: max(calc(var(--scale) * 26px), calc(40 * var(--u))); }
   .info .desc { font-size: max(calc(var(--scale) * 16px), calc(24 * var(--u))); }
+  .details { margin-top: 0; font-size: max(calc(var(--scale) * 16px), calc(24 * var(--u))); }
+  .details h2 { margin-top: calc(var(--scale) * 28px); font-size: max(calc(var(--scale) * 19px), calc(28 * var(--u))); }
+  /* 図は 70% に縮めると文字が読めないので、画面の幅(左右 16px を除く)いっぱいに広げる */
+  .arch { width: calc(100vw - 32px); margin-left: calc((100vw - 32px) * -0.15); }
+  .tech li { font-size: max(calc(var(--scale) * 13px), calc(20 * var(--u))); }
   .player { padding: calc(var(--scale) * 10px); border-radius: calc(var(--scale) * 24px); }
   .player video { border-radius: calc(var(--scale) * 14px); }
 }

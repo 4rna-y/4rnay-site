@@ -37,6 +37,63 @@
       <p class="desc">複数のマシンの Claude Code を、1 画面で動かす</p>
       <a class="repo" href="https://github.com/4rtofl/Gasho" aria-label="Gasho の GitHub" title="GitHub"><span class="gh"><img class="icon" src="../assets/icons/github.svg" width="29" height="32" alt=""></span></a>
     </div>
+    <div class="details">
+      <h2>概要</h2>
+      <p>Mac や Ubuntu Server で動く Claude Code のセッションを、ブラウザーの 1 画面から起動し、指示を送り、見守るためのダッシュボード。スマホからも使える。公式アプリからも同じセッションを操作できる。</p>
+      <h2>主な機能</h2>
+      <ul class="features">
+        <li>マシンとフォルダーを選んでセッションを起動し、指示、停止、権限の確認、モデルの切り替えができる</li>
+        <li>セッションを worktree ごとに並べ、確認待ちやオフラインがひと目でわかる</li>
+        <li>ブランチグラフ、フォルダーのファイル、GitHub の Issue と Pull request を、セッションの横に開ける</li>
+        <li>応答の完了や確認待ちを、iPhone のホーム画面に追加した Gasho に通知する</li>
+        <li>プラグインで画面と機能を追加できる</li>
+      </ul>
+      <h2>アーキテクチャ</h2>
+      <svg class="arch" viewBox="-2 -2 484 404" role="img" aria-labelledby="arrow-gasho-title">
+        <title id="arrow-gasho-title">Gasho のアーキテクチャ図</title>
+        <defs><marker id="arrow-gasho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+        <rect class="own" x="20" y="0" width="200" height="64" rx="12"/>
+        <text class="n own" x="120.0" y="29.0" text-anchor="middle">画面(gasho-web)</text>
+        <text class="s own" x="120.0" y="49.0" text-anchor="middle">ブラウザー・スマホ</text>
+        <rect class="ext" x="280" y="6" width="180" height="52" rx="12"/>
+        <text class="n ext" x="370.0" y="38.0" text-anchor="middle">GitHub の API</text>
+        <rect class="own" x="60" y="112" width="360" height="64" rx="12"/>
+        <text class="n own" x="240.0" y="141.0" text-anchor="middle">Gasho サーバー(gasho-hub)</text>
+        <text class="s own" x="240.0" y="161.0" text-anchor="middle">Node.js・SQLite</text>
+        <rect class="own" x="0" y="236" width="230" height="64" rx="12"/>
+        <text class="n own" x="115.0" y="265.0" text-anchor="middle">gasho-daemon</text>
+        <text class="s own" x="115.0" y="285.0" text-anchor="middle">working server(Ubuntu)</text>
+        <rect class="own" x="250" y="236" width="230" height="64" rx="12"/>
+        <text class="n own" x="365.0" y="265.0" text-anchor="middle">gasho-daemon</text>
+        <text class="s own" x="365.0" y="285.0" text-anchor="middle">working server(Mac)</text>
+        <rect class="ext" x="0" y="336" width="230" height="64" rx="12"/>
+        <text class="n ext" x="115.0" y="365.0" text-anchor="middle">Claude Code・git</text>
+        <text class="s ext" x="115.0" y="385.0" text-anchor="middle">セッションの端末(Rust)</text>
+        <rect class="ext" x="250" y="336" width="230" height="64" rx="12"/>
+        <text class="n ext" x="365.0" y="365.0" text-anchor="middle">Claude Code・git</text>
+        <text class="s ext" x="365.0" y="385.0" text-anchor="middle">セッションの端末(Rust)</text>
+        <polyline class="wire" points="120,64 120,112" marker-end="url(#arrow-gasho)" marker-start="url(#arrow-gasho)"/>
+        <text class="s" x="128" y="93" text-anchor="start">HTTP・WebSocket</text>
+        <polyline class="wire" points="370,112 370,58" marker-end="url(#arrow-gasho)"/>
+        <text class="s" x="378" y="90" text-anchor="start">情報の取得</text>
+        <polyline class="wire" points="115,176 115,236" marker-end="url(#arrow-gasho)" marker-start="url(#arrow-gasho)"/>
+        <text class="s" x="123" y="211" text-anchor="start">WebSocket</text>
+        <polyline class="wire" points="365,176 365,236" marker-end="url(#arrow-gasho)" marker-start="url(#arrow-gasho)"/>
+        <text class="s" x="373" y="211" text-anchor="start">WebSocket</text>
+        <polyline class="wire" points="115,300 115,336" marker-end="url(#arrow-gasho)"/>
+        <polyline class="wire" points="365,300 365,336" marker-end="url(#arrow-gasho)"/>
+      </svg>
+      <h2>使った技術</h2>
+      <ul class="tech">
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>Vite</li>
+        <li>Tailwind CSS</li>
+        <li>Node.js</li>
+        <li>Rust</li>
+        <li>Playwright</li>
+      </ul>
+    </div>
   </article>
 </main>
 <script src="../site.js"></script>
