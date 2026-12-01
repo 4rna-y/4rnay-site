@@ -37,6 +37,72 @@
       <p class="desc">動画教材を見ている人の眠気を推定して、動画を止める</p>
       <a class="repo" href="https://github.com/4rna-y/AwakeVerify" aria-label="AwakeVerify の GitHub" title="GitHub"><span class="gh"><img class="icon" src="../assets/icons/github.svg" width="29" height="32" alt=""></span></a>
     </div>
+    <div class="details">
+      <h2>概要</h2>
+      <p>Web カメラの映像から受講者の眠気を推定し、動画教材を流しているだけの「実質的な未受講」を防ぐシステム。</p>
+      <p>眠気を検知すると動画を自動で止める。眠気のスコアと停止の履歴は、管理者のダッシュボードで確かめられる。</p>
+      <h2>主な機能</h2>
+      <ul class="features">
+        <li>顔のランドマークを推定し、人ごとのキャリブレーションをしたうえで、PERCLOS をもとに眠気をスコアにする</li>
+        <li>眠気が危険な水準になると動画を止め、正常に戻るまで再開させない</li>
+        <li>解析の結果を SignalR で受講者のブラウザーにリアルタイムで知らせる</li>
+        <li>眠気のスコアと、停止・再開・完了の記録をダッシュボードで見られる</li>
+        <li>受講セッションごとのフレームの順序を Service Bus のセッションで保ったまま、Worker の数を増やせる</li>
+      </ul>
+      <h2>アーキテクチャ</h2>
+      <svg class="arch" viewBox="-2 -2 484 428" role="img" aria-labelledby="arrow-awakeverify-title">
+        <title id="arrow-awakeverify-title">AwakeVerify のアーキテクチャ図</title>
+        <defs><marker id="arrow-awakeverify" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+        <rect class="own" x="0" y="0" width="220" height="64" rx="12"/>
+        <text class="n own" x="110.0" y="29.0" text-anchor="middle">受講者のブラウザー</text>
+        <text class="s own" x="110.0" y="49.0" text-anchor="middle">Next.js</text>
+        <rect class="own" x="260" y="0" width="220" height="64" rx="12"/>
+        <text class="n own" x="370.0" y="29.0" text-anchor="middle">管理者のダッシュボード</text>
+        <text class="s own" x="370.0" y="49.0" text-anchor="middle">Next.js</text>
+        <rect class="own" x="0" y="124" width="300" height="64" rx="12"/>
+        <text class="n own" x="150.0" y="153.0" text-anchor="middle">Backend</text>
+        <text class="s own" x="150.0" y="173.0" text-anchor="middle">ASP.NET Core・SignalR</text>
+        <rect class="ext" x="340" y="124" width="140" height="64" rx="12"/>
+        <text class="n ext" x="410.0" y="153.0" text-anchor="middle">PostgreSQL</text>
+        <text class="s ext" x="410.0" y="173.0" text-anchor="middle">記録</text>
+        <rect class="ext" x="0" y="248" width="140" height="52" rx="12"/>
+        <text class="n ext" x="70.0" y="280.0" text-anchor="middle">Blob Storage</text>
+        <rect class="ext" x="160" y="248" width="140" height="52" rx="12"/>
+        <text class="n ext" x="230.0" y="280.0" text-anchor="middle">Service Bus</text>
+        <rect class="own" x="100" y="360" width="240" height="64" rx="12"/>
+        <text class="n own" x="220.0" y="389.0" text-anchor="middle">Worker</text>
+        <text class="s own" x="220.0" y="409.0" text-anchor="middle">Python・MediaPipe</text>
+        <rect class="ext" x="360" y="360" width="120" height="64" rx="12"/>
+        <text class="n ext" x="420.0" y="389.0" text-anchor="middle">Redis</text>
+        <text class="s ext" x="420.0" y="409.0" text-anchor="middle">PERCLOS</text>
+        <polyline class="wire" points="110,64 110,124" marker-end="url(#arrow-awakeverify)" marker-start="url(#arrow-awakeverify)"/>
+        <text class="s" x="118" y="99" text-anchor="start">映像・SignalR</text>
+        <polyline class="wire" points="280,64 280,124" marker-end="url(#arrow-awakeverify)" marker-start="url(#arrow-awakeverify)"/>
+        <polyline class="wire" points="300,148 340,148" marker-end="url(#arrow-awakeverify)"/>
+        <polyline class="wire" points="70,188 70,248" marker-end="url(#arrow-awakeverify)"/>
+        <text class="s" x="78" y="222" text-anchor="start">フレーム</text>
+        <polyline class="wire" points="230,188 230,248" marker-end="url(#arrow-awakeverify)"/>
+        <polyline class="wire" points="230,300 230,360" marker-end="url(#arrow-awakeverify)"/>
+        <polyline class="wire" points="70,300 70,392 100,392" marker-end="url(#arrow-awakeverify)"/>
+        <polyline class="wire" points="340,392 360,392" marker-end="url(#arrow-awakeverify)"/>
+        <polyline class="wire" points="320,360 320,172 300,172" marker-end="url(#arrow-awakeverify)"/>
+        <text class="s" x="328" y="290" text-anchor="start">解析の結果</text>
+      </svg>
+      <h2>使った技術</h2>
+      <ul class="tech">
+        <li>TypeScript</li>
+        <li>Next.js</li>
+        <li>React</li>
+        <li>C#</li>
+        <li>ASP.NET Core</li>
+        <li>Python</li>
+        <li>MediaPipe</li>
+        <li>OpenCV</li>
+        <li>PostgreSQL</li>
+        <li>Redis</li>
+        <li>Azure</li>
+      </ul>
+    </div>
   </article>
 </main>
 <script src="../site.js"></script>

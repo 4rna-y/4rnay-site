@@ -37,6 +37,74 @@
       <p class="desc">AI の作業結果を、ショート動画にまとめる</p>
       <a class="repo" href="https://github.com/4rtofl/Dopagakix" aria-label="Dopagakix の GitHub" title="GitHub"><span class="gh"><img class="icon" src="../assets/icons/github.svg" width="29" height="32" alt=""></span></a>
     </div>
+    <div class="details">
+      <h2>概要</h2>
+      <p>Claude Code が自分の作業を、頼んだ人に縦型の動画(1080 × 1920)で報告するためのスキルと CLI。</p>
+      <p>頼んだ人がスマホで、作業は終わったのか、何をしてどう確かめたのか、自分が判断すべきことは何かを、短い時間でつかめるようにする。</p>
+      <h2>主な機能</h2>
+      <ul class="features">
+        <li>「動画で報告して」と頼むと、Claude Code が台本を書き、動画にして渡す</li>
+        <li>画面に出す変更ファイルの数、変更行数、作業時間は、セッションのログから機械的に集める</li>
+        <li>台本の形式、口調、長さ、数値との食い違いを確かめる</li>
+        <li>VOICEVOX の読み上げと字幕をつける</li>
+        <li>Discord の会話を要約した動画も作れる。台本は Bobert の AI が書く</li>
+      </ul>
+      <h2>アーキテクチャ</h2>
+      <svg class="arch" viewBox="-2 -2 484 440" role="img" aria-labelledby="arrow-dopagakix-title">
+        <title id="arrow-dopagakix-title">Dopagakix のアーキテクチャ図</title>
+        <defs><marker id="arrow-dopagakix" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,1 L9,5 L0,9 z"/></marker></defs>
+        <rect class="ext" x="0" y="0" width="200" height="64" rx="12"/>
+        <text class="n ext" x="100.0" y="29.0" text-anchor="middle">指示した人</text>
+        <text class="s ext" x="100.0" y="49.0" text-anchor="middle">スマホで見る</text>
+        <rect class="own" x="260" y="0" width="220" height="64" rx="12"/>
+        <text class="n own" x="370.0" y="29.0" text-anchor="middle">Claude Code</text>
+        <text class="s own" x="370.0" y="49.0" text-anchor="middle">video-report スキル</text>
+        <rect class="group" x="0" y="112" width="480" height="108" rx="16"/>
+        <text class="s" x="16" y="136">dopagakix(CLI)</text>
+        <rect class="own" x="16" y="148" width="136" height="56" rx="12"/>
+        <text class="n own" x="84.0" y="173.0" text-anchor="middle">prepare</text>
+        <text class="s own" x="84.0" y="193.0" text-anchor="middle">ログから数値を集計</text>
+        <rect class="own" x="172" y="148" width="136" height="56" rx="12"/>
+        <text class="n own" x="240.0" y="173.0" text-anchor="middle">check</text>
+        <text class="s own" x="240.0" y="193.0" text-anchor="middle">台本を確かめる</text>
+        <rect class="own" x="328" y="148" width="136" height="56" rx="12"/>
+        <text class="n own" x="396.0" y="173.0" text-anchor="middle">render</text>
+        <text class="s own" x="396.0" y="193.0" text-anchor="middle">動画にする</text>
+        <rect class="ext" x="0" y="276" width="148" height="52" rx="12"/>
+        <text class="n ext" x="74.0" y="308.0" text-anchor="middle">VOICEVOX</text>
+        <rect class="ext" x="166" y="276" width="148" height="52" rx="12"/>
+        <text class="n ext" x="240.0" y="308.0" text-anchor="middle">Chromium</text>
+        <rect class="ext" x="332" y="276" width="148" height="52" rx="12"/>
+        <text class="n ext" x="406.0" y="308.0" text-anchor="middle">ffmpeg</text>
+        <rect class="own" x="0" y="384" width="200" height="52" rx="12"/>
+        <text class="n own" x="100.0" y="416.0" text-anchor="middle">縦型の動画(mp4)</text>
+        <polyline class="wire" points="200,32 260,32" marker-end="url(#arrow-dopagakix)"/>
+        <text class="s" x="230" y="24" text-anchor="middle">依頼</text>
+        <polyline class="wire" points="370,64 370,112" marker-end="url(#arrow-dopagakix)"/>
+        <text class="s" x="362" y="93" text-anchor="end">台本を書く</text>
+        <polyline class="wire" points="152,176 172,176" marker-end="url(#arrow-dopagakix)"/>
+        <polyline class="wire" points="308,176 328,176" marker-end="url(#arrow-dopagakix)"/>
+        <polyline class="wire" points="406,204 406,248"/>
+        <polyline class="wire" points="74,248 406,248"/>
+        <polyline class="wire" points="74,248 74,276" marker-end="url(#arrow-dopagakix)"/>
+        <polyline class="wire" points="240,248 240,276" marker-end="url(#arrow-dopagakix)"/>
+        <polyline class="wire" points="406,248 406,276" marker-end="url(#arrow-dopagakix)"/>
+        <text class="s" x="74" y="240" text-anchor="middle">読み上げ</text>
+        <text class="s" x="240" y="240" text-anchor="middle">1 コマずつ撮影</text>
+        <polyline class="wire" points="406,328 406,410 200,410" marker-end="url(#arrow-dopagakix)"/>
+        <text class="s" x="214" y="402" text-anchor="start">指示した人に渡す</text>
+      </svg>
+      <h2>使った技術</h2>
+      <ul class="tech">
+        <li>TypeScript</li>
+        <li>Python</li>
+        <li>Node.js</li>
+        <li>Claude Code</li>
+        <li>Chromium</li>
+        <li>ffmpeg</li>
+        <li>VOICEVOX</li>
+      </ul>
+    </div>
   </article>
 </main>
 <script src="../site.js"></script>
